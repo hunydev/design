@@ -84,7 +84,7 @@ def generate_og_image() -> None:
 
     # Category pill
     draw.rounded_rectangle([lx, 244, lx + 465, 304], radius=30, fill="#141413")
-    draw.text((lx + 30, 260), "18 CURATED DESIGN SYSTEMS", fill="#F8F8F6", font=f_badge)
+    draw.text((lx + 30, 260), "30 CURATED DESIGN SYSTEMS", fill="#F8F8F6", font=f_badge)
 
     # Hero Headline
     draw.text((lx, 344), "AI Design", fill="#141413", font=f_title_en)

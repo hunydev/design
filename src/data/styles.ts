@@ -1,11 +1,12 @@
 import type { CategoryMeta, DesignStyle } from '../types/design';
+import { EXTENDED_DESIGN_STYLES } from './styles-extended';
 
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'all',
     labelKo: '전체 스타일',
     labelEn: 'All Styles',
-    description: '18개의 선별된 디자인 언어 전체',
+    description: '30개의 선별된 디자인 언어 전체',
   },
   {
     id: 'minimal-editorial',
@@ -39,7 +40,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
 ];
 
-export const DESIGN_STYLES: DesignStyle[] = [
+const CORE_DESIGN_STYLES: DesignStyle[] = [
   {
     id: 'swiss-editorial',
     index: '01',
@@ -1608,6 +1609,11 @@ export const DESIGN_STYLES: DesignStyle[] = [
       badge: 'ALERT // 01',
     },
   },
+];
+
+export const DESIGN_STYLES: DesignStyle[] = [
+  ...CORE_DESIGN_STYLES,
+  ...EXTENDED_DESIGN_STYLES,
 ];
 
 export function getStyleById(id: string): DesignStyle | undefined {

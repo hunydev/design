@@ -52,7 +52,7 @@ fs.writeFileSync(
 const llmsTxt = [
   '# design.huny.dev — AI Design Language & DESIGN.md Catalog',
   '',
-  '> Curated catalog of 18 distinct UI design systems ready to feed directly to AI coding agents.',
+  `> Curated catalog of ${DESIGN_STYLES.length} distinct UI design systems ready to feed directly to AI coding agents.`,
   '> Each link below serves a standalone Markdown (`DESIGN.md`) specification with exact color tokens, typography, geometry, layout rules, CSS variables, and anti-AI-slop guardrails.',
   '',
   '## Machine-Readable Index',

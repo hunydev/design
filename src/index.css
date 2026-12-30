@@ -67,3 +67,27 @@
     radial-gradient(circle at 15% 82%, rgba(0, 229, 255, 0.22) 0%, transparent 44%),
     linear-gradient(145deg, #0c0d12 0%, #181a24 60%, #10121a 100%);
 }
+
+.pattern-dots-warm {
+  background-image: radial-gradient(rgba(30, 36, 33, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.pattern-dots-toy {
+  background-image: radial-gradient(rgba(22, 40, 65, 0.18) 1.2px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+
+.pattern-exhibition-glow {
+  background:
+    radial-gradient(ellipse at 72% 96%, rgba(230, 138, 77, 0.42) 0%, rgba(212, 184, 134, 0.12) 38%, transparent 68%),
+    linear-gradient(180deg, #07080c 0%, #0d1018 100%);
+}
+
+.pattern-dusk-rpg {
+  background:
+    radial-gradient(circle at 75% 24%, rgba(244, 114, 182, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 22% 84%, rgba(251, 191, 36, 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, #101226 0%, #1c1d3d 55%, #2b2242 100%);
+}
+

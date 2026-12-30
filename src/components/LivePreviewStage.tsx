@@ -19,6 +19,10 @@ export const LivePreviewStage: React.FC<LivePreviewStageProps> = ({ styleItem })
   const isY2K = id === 'y2k-chrome';
   const isMonochrome = id === 'vercel-monochrome';
   const isRetro = id === 'retro-os-95';
+  const isWarmDot = id === 'warm-sticker-archive';
+  const isToySynth = id === 'tactile-toy-synth';
+  const isExhibition = id === 'spatial-exhibition';
+  const isDuskRpg = id === 'pixel-dusk-portal';
 
   const chamferClip = isChamfer
     ? 'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))'
@@ -29,12 +33,16 @@ export const LivePreviewStage: React.FC<LivePreviewStageProps> = ({ styleItem })
     isGlass ? 'pattern-mesh-glass' : '',
     isY2K ? 'pattern-y2k-chrome' : '',
     isMonochrome ? 'pattern-dots-light' : '',
+    isWarmDot ? 'pattern-dots-warm' : '',
+    isToySynth ? 'pattern-dots-toy' : '',
+    isExhibition ? 'pattern-exhibition-glow' : '',
+    isDuskRpg ? 'pattern-dusk-rpg' : '',
     isTerminal || isChamfer ? 'pattern-scanlines' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
-  const cardRadius = g.radiusCard.split(' ')[0];
+  const cardRadius = id === 'horology-chrono' ? '16px' : g.radiusCard.split(' ')[0];
   const buttonRadius = g.radiusButton.split(' ')[0];
   const badgeRadius = g.radiusBadge.split(' ')[0];
 
@@ -151,7 +159,12 @@ export const LivePreviewStage: React.FC<LivePreviewStageProps> = ({ styleItem })
               className="px-2 py-0.5 text-[10px] font-semibold"
               style={{
                 background: p.surfaceAlt,
-                color: id === 'bento-modular' || id === 'bauhaus-geometric' ? '#FFFFFF' : p.text,
+                color:
+                  id === 'bento-modular' || id === 'bauhaus-geometric' || id === 'warm-sticker-archive'
+                    ? '#FFFFFF'
+                    : id === 'analog-filmstrip' || id === 'korean-heritage'
+                      ? '#141413'
+                      : p.text,
                 borderRadius: badgeRadius,
                 border: id === 'neo-brutalism' ? `1.5px solid ${p.border}` : undefined,
                 fontFamily: t.mono,
@@ -295,7 +308,16 @@ export const LivePreviewStage: React.FC<LivePreviewStageProps> = ({ styleItem })
                   <div
                     key={row.id}
                     className="flex items-center justify-between py-1.5 px-2"
-                    style={{ background: p.surfaceAlt, borderRadius: buttonRadius, color: id === 'bento-modular' || id === 'bauhaus-geometric' ? '#FFFFFF' : p.text }}
+                    style={{
+                      background: p.surfaceAlt,
+                      borderRadius: buttonRadius,
+                      color:
+                        id === 'bento-modular' || id === 'bauhaus-geometric' || id === 'warm-sticker-archive'
+                          ? '#FFFFFF'
+                          : id === 'analog-filmstrip' || id === 'korean-heritage'
+                            ? '#141413'
+                            : p.text,
+                    }}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="text-[10px] opacity-70" style={{ fontFamily: t.mono }}>
