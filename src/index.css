@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: 'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+  }
+}
+
+/* Subtle custom scrollbars for code & preview panels */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 116, 0.28);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 116, 0.48);
+}
+
+/* Patterns used by specific style thumbnails & previews */
+.pattern-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 12px 12px, 12px 12px, 48px 48px, 48px 48px;
+}
+
+.pattern-dots-light {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.pattern-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.pattern-mesh-glass {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 82% 28%, rgba(236, 72, 153, 0.45) 0%, transparent 46%),
+    radial-gradient(circle at 52% 85%, rgba(14, 165, 233, 0.5) 0%, transparent 50%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #172554 100%);
+}
+
+.pattern-y2k-chrome {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(204, 255, 0, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 15% 82%, rgba(0, 229, 255, 0.22) 0%, transparent 44%),
+    linear-gradient(145deg, #0c0d12 0%, #181a24 60%, #10121a 100%);
+}
