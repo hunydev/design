@@ -1,0 +1,5 @@
+Contact: mailto:jang@huny.dev
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: ko, en
+Canonical: https://design.huny.dev/.well-known/security.txt
+Policy: https://github.com/hunydev/design

@@ -3,19 +3,97 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>design.huny.dev — AI를 위한 디자인 스타일 & DESIGN.md 카탈로그</title>
+    <title>design.huny.dev — AI 디자인 스타일 &amp; DESIGN.md 카탈로그</title>
     <meta
       name="description"
-      content="AI로 디자인할 때 뻔한 결과물에서 벗어나 컨셉·테마·스타일을 빠르게 탐색하고, DESIGN.md 가이드와 프롬프트로 즉시 전달하는 큐레이션 카탈로그."
+      content="18개 핵심 디자인 시스템을 라이브 썸네일로 비교하고, AI에게 바로 전달할 수 있는 DESIGN.md와 토큰 가이드를 원클릭으로 복사하세요."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="huny.dev" />
+    <meta name="theme-color" content="#141413" />
+    <link rel="canonical" href="https://design.huny.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="design.huny.dev" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://design.huny.dev/" />
     <meta property="og:title" content="design.huny.dev — AI Design Language Catalog" />
     <meta
       property="og:description"
       content="18개 핵심 디자인 시스템을 라이브 썸네일로 비교하고, AI에게 바로 전달할 수 있는 DESIGN.md와 토큰 가이드를 원클릭으로 복사하세요."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://design.huny.dev" />
+    <meta property="og:image" content="https://design.huny.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="design.huny.dev — 18개 디자인 시스템을 라이브 썸네일로 비교하고 DESIGN.md로 전달하는 AI 디자인 카탈로그"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="design.huny.dev — AI Design Language Catalog" />
+    <meta
+      name="twitter:description"
+      content="18개 핵심 디자인 시스템을 라이브 썸네일로 비교하고, AI에게 바로 전달할 수 있는 DESIGN.md와 토큰 가이드를 원클릭으로 복사하세요."
+    />
+    <meta name="twitter:image" content="https://design.huny.dev/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="design.huny.dev — 18개 디자인 시스템을 라이브 썸네일로 비교하고 DESIGN.md로 전달하는 AI 디자인 카탈로그"
+    />
+
+    <!-- Icons & PWA Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://design.huny.dev/#website",
+            "url": "https://design.huny.dev/",
+            "name": "design.huny.dev",
+            "alternateName": "AI Design Language Catalog",
+            "description": "18개 핵심 디자인 시스템을 라이브 썸네일로 비교하고, AI에게 바로 전달할 수 있는 DESIGN.md와 토큰 가이드를 제공하는 큐레이션 카탈로그.",
+            "inLanguage": "ko-KR",
+            "publisher": {
+              "@type": "Organization",
+              "name": "huny.dev",
+              "url": "https://huny.dev"
+            }
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://design.huny.dev/#collection",
+            "url": "https://design.huny.dev/",
+            "name": "design.huny.dev — AI 디자인 스타일 & DESIGN.md 카탈로그",
+            "isPartOf": { "@id": "https://design.huny.dev/#website" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://design.huny.dev/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
+            "about": [
+              "Design Systems",
+              "UI Design Tokens",
+              "AI Prompt Engineering",
+              "DESIGN.md"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,8 +107,28 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
   </head>
-  <body class="bg-[#F8F8F6] text-[#141413] antialiased selection:bg-[#141413] selection:text-white">
-    <div id="root"></div>
+  <body class="bg-[#F7F7F4] text-[#141413] antialiased selection:bg-[#141413] selection:text-white">
+    <div id="root">
+      <!-- Semantic static fallback for non-JS crawlers & accessibility before React mounts -->
+      <main style="max-width:760px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.6">
+        <h1>design.huny.dev — AI 디자인 스타일 &amp; DESIGN.md 카탈로그</h1>
+        <p>
+          18개의 핵심 디자인 시스템을 라이브 썸네일로 비교하고, AI에게 바로 전달할 수 있는
+          DESIGN.md 가이드와 CSS 토큰을 원클릭으로 복사하세요.
+        </p>
+        <h2>AI 에이전트 직접 엔드포인트</h2>
+        <nav aria-label="AI endpoints">
+          <ul>
+            <li><a href="/llms.txt">llms.txt — 전체 디자인 가이드 디렉토리</a></li>
+            <li><a href="/prompts/index.json">prompts/index.json — JSON 카탈로그</a></li>
+            <li><a href="/prompts/swiss-editorial.md">Swiss Grid Editorial DESIGN.md</a></li>
+            <li><a href="/prompts/linear-precision.md">Obsidian Precision DESIGN.md</a></li>
+            <li><a href="/prompts/neo-brutalism.md">Neo-Brutalism DESIGN.md</a></li>
+            <li><a href="https://github.com/hunydev/design">GitHub Repository (hunydev/design)</a></li>
+          </ul>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -4,3 +4,4 @@ dist
 *.local
 public/prompts
 public/llms.txt
+public/sitemap.xml

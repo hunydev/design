@@ -1,0 +1,27 @@
+{
+  "name": "design.huny.dev — AI Design Language Catalog",
+  "short_name": "design.huny",
+  "description": "AI를 위한 18개 디자인 스타일 라이브 썸네일 및 DESIGN.md 카탈로그",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F7F4",
+  "theme_color": "#141413",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

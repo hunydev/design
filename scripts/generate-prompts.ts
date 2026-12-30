@@ -9,6 +9,9 @@ const PROMPTS_DIR = path.join(PUBLIC_DIR, 'prompts');
 
 fs.mkdirSync(PROMPTS_DIR, { recursive: true });
 
+const nowIso = new Date().toISOString();
+const todayDate = nowIso.slice(0, 10);
+
 const indexItems = DESIGN_STYLES.map((style) => {
   const md = generateDesignMarkdown(style, 'general');
   const mdPath = path.join(PROMPTS_DIR, `${style.id}.md`);
@@ -36,7 +39,7 @@ fs.writeFileSync(
   JSON.stringify(
     {
       site: 'https://design.huny.dev',
-      updatedAt: new Date().toISOString(),
+      updatedAt: nowIso,
       count: indexItems.length,
       styles: indexItems,
     },
@@ -65,4 +68,33 @@ const llmsTxt = [
 
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf-8');
 
-console.log(`Generated ${DESIGN_STYLES.length} DESIGN.md files, prompts/index.json, and llms.txt`);
+const sitemapUrls = [
+  { loc: 'https://design.huny.dev/', priority: '1.0', changefreq: 'weekly' },
+  { loc: 'https://design.huny.dev/llms.txt', priority: '0.8', changefreq: 'weekly' },
+  { loc: 'https://design.huny.dev/prompts/index.json', priority: '0.7', changefreq: 'weekly' },
+  ...DESIGN_STYLES.map((s) => ({
+    loc: `https://design.huny.dev/?style=${s.id}`,
+    priority: '0.8',
+    changefreq: 'monthly',
+  })),
+  ...DESIGN_STYLES.map((s) => ({
+    loc: getPromptUrl(s.id),
+    priority: '0.7',
+    changefreq: 'monthly',
+  })),
+];
+
+const sitemapXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapUrls.map(
+    (u) =>
+      `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${todayDate}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`,
+  ),
+  '</urlset>',
+  '',
+].join('\n');
+
+fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+console.log(`Generated ${DESIGN_STYLES.length} DESIGN.md files, prompts/index.json, llms.txt, and sitemap.xml`);
