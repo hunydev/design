@@ -4,11 +4,37 @@
   :root {
     --font-ui: 'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --sb-track: #f7f7f4;
+    --sb-thumb: rgba(20, 20, 19, 0.22);
+    --sb-thumb-hover: rgba(20, 20, 19, 0.42);
+  }
+
+  html[data-shell="dark"] {
+    --sb-track: #0e0f12;
+    --sb-thumb: rgba(255, 255, 255, 0.2);
+    --sb-thumb-hover: rgba(255, 255, 255, 0.38);
   }
 
   html {
     font-family: var(--font-ui);
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) var(--sb-track);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sb-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sb-thumb-hover);
   }
 }
 

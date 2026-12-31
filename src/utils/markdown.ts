@@ -34,11 +34,45 @@ export function getPromptUrl(styleId: string): string {
   return `https://design.huny.dev/prompts/${styleId}.md`;
 }
 
+function getScrollbarSpec(style: DesignStyle, radiusCardClean: string) {
+  if (style.id === 'retro-os-95') {
+    return {
+      width: '12px',
+      radius: '0px',
+      track: '#DFDFDF',
+      thumb: '#C0C0C0',
+      hover: '#A0A0A0',
+      cssWidth: 'auto',
+      note: '클래식 OS 느낌의 각진 스크롤바(트랙 `#DFDFDF`, 썸 `#C0C0C0`, 0px 직각)로 브라우저 기본 스타일을 대체합니다.',
+    };
+  }
+  const isSharp = radiusCardClean === '0px' || radiusCardClean === '2px';
+  const radius = isSharp ? '0px' : '999px';
+  const useMutedThumb =
+    style.palette.border.startsWith('rgba') ||
+    style.id === 'clay-playful' ||
+    style.id === 'bento-modular';
+  const thumbVar = useMutedThumb ? 'var(--text-muted)' : 'var(--border)';
+  const thumbHex = useMutedThumb ? style.palette.textMuted : style.palette.border;
+
+  return {
+    width: '6px',
+    radius,
+    track: style.palette.bg,
+    thumb: thumbHex,
+    thumbVar,
+    hover: style.palette.textMuted,
+    cssWidth: 'thin',
+    note: `브라우저 기본 스크롤바 대신 테마에 맞춘 얇은 스크롤바(트랙 \`${style.palette.bg}\`, 썸 \`${thumbHex}\`, 모서리 \`${radius}\`)를 은은하게 적용합니다.`,
+  };
+}
+
 export function generateDesignMarkdown(style: DesignStyle, context: TargetAppContext = 'general'): string {
   const ctx = CONTEXT_INSTRUCTIONS[context];
   const radiusCardClean = style.geometry.radiusCard.split(' ')[0];
   const radiusButtonClean = style.geometry.radiusButton.split(' ')[0];
   const radiusBadgeClean = style.geometry.radiusBadge.split(' ')[0];
+  const sb = getScrollbarSpec(style, radiusCardClean);
 
   return `# DESIGN.md — ${style.name} (${style.nameKo})
 
@@ -109,6 +143,7 @@ ${style.layoutRules.map((item) => `- ${item}`).join('\n')}
 - **Inputs**: ${style.componentRules.inputs}
 - **Navigation**: ${style.componentRules.navigation}
 - **Motion & Interaction**: ${style.motionSpec}
+- **Scrollbars**: ${sb.note}
 
 ---
 
@@ -147,6 +182,16 @@ ${style.donts.map((item) => `- [ ] ${item}`).join('\n')}
   --shadow-card: ${style.geometry.shadowCard};
   --shadow-button: ${style.geometry.shadowButton};
 }
+
+/* Theme-matched subtle scrollbars */
+* {
+  scrollbar-width: ${sb.cssWidth};
+  scrollbar-color: ${sb.thumb} ${sb.track};
+}
+::-webkit-scrollbar { width: ${sb.width}; height: ${sb.width}; }
+::-webkit-scrollbar-track { background: ${sb.track}; }
+::-webkit-scrollbar-thumb { background: ${sb.thumb}; border-radius: ${sb.radius}; }
+::-webkit-scrollbar-thumb:hover { background: ${sb.hover}; }
 \`\`\`
 
 \`\`\`css
@@ -165,12 +210,13 @@ ${style.donts.map((item) => `- [ ] ${item}`).join('\n')}
 
 export function generateQuickPrompt(style: DesignStyle, context: TargetAppContext = 'general'): string {
   const ctx = CONTEXT_INSTRUCTIONS[context];
+  const sb = getScrollbarSpec(style, style.geometry.radiusCard.split(' ')[0]);
   return [
     `Apply the "${style.name}" (${style.nameKo}) design system to this ${ctx.label} UI.`,
     `Core aesthetic: ${style.taglineKo}. Reference vibe: ${style.referenceVibe}.`,
     `Palette: bg=${style.palette.bg}, surface=${style.palette.surface}, text=${style.palette.text}, muted=${style.palette.textMuted}, border=${style.palette.border}, accent=${style.palette.accent}, secondary=${style.palette.secondary}.`,
     `Typography: display=${style.typography.displayLabel} (weight ${style.typography.headingWeight}, tracking ${style.typography.headingTracking}), body=${style.typography.bodyLabel}, mono=${style.typography.monoLabel}.`,
-    `Geometry: card radius=${style.geometry.radiusCard}, button radius=${style.geometry.radiusButton}, border=${style.geometry.borderWidth}, card shadow=${style.geometry.shadowCard}.`,
+    `Geometry: card radius=${style.geometry.radiusCard}, button radius=${style.geometry.radiusButton}, border=${style.geometry.borderWidth}, card shadow=${style.geometry.shadowCard}; style thin scrollbars to match the theme (track=${sb.track}, thumb=${sb.thumb}, radius=${sb.radius}) instead of default OS scrollbars.`,
     `Must-haves: ${style.signatureTraits.join(' / ')}.`,
     `Strict avoid (no generic AI defaults): ${style.donts.join(' / ')}.`,
     `Full specification reference: ${getPromptUrl(style.id)}`,

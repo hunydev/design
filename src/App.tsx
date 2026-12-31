@@ -37,6 +37,10 @@ export function App() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  useEffect(() => {
+    document.documentElement.dataset.shell = darkShell ? 'dark' : 'light';
+  }, [darkShell]);
+
   // Sync URL ?style=<id> on initial mount & popstate
   useEffect(() => {
     const syncFromUrl = () => {
